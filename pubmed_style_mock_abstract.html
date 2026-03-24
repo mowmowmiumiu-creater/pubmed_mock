@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>架空抄録サンプル | PubMed風レイアウト</title>
+  <style>
+    :root {
+      --blue: #205493;
+      --blue-dark: #112e51;
+      --link: #005ea2;
+      --border: #dfe1e2;
+      --bg: #f5f7fa;
+      --text: #1b1b1b;
+      --muted: #5b616b;
+      --badge: #fff3cd;
+      --badge-border: #f0c36d;
+      --danger: #b50909;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      background: var(--blue-dark);
+      color: white;
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+    .topbar strong { letter-spacing: .02em; }
+    .header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand .name {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: .01em;
+    }
+    .brand .sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .search {
+      flex: 1;
+      max-width: 480px;
+      display: flex;
+      gap: 8px;
+    }
+    .search input {
+      flex: 1;
+      padding: 11px 12px;
+      border: 1px solid #aeb0b5;
+      border-radius: 4px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .search button {
+      background: var(--blue);
+      color: white;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 24px;
+    }
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px 24px;
+    }
+    .notice {
+      background: var(--badge);
+      border: 1px solid var(--badge-border);
+      color: #5c4500;
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .title {
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+    .authors {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-size: 22px;
+      margin: 28px 0 12px;
+      color: var(--blue-dark);
+    }
+    .label {
+      font-weight: 700;
+    }
+    .abstract p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+    .keywords {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .sidebar h3 {
+      font-size: 18px;
+      margin: 0 0 14px;
+      color: var(--blue-dark);
+    }
+    .side-item {
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .side-item:first-of-type { border-top: none; padding-top: 0; }
+    .pill {
+      display: inline-block;
+      background: #e7f1fa;
+      color: var(--blue-dark);
+      border: 1px solid #b3d3ea;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    .footer {
+      max-width: 1100px;
+      margin: 10px auto 40px;
+      padding: 0 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .fictive {
+      color: var(--danger);
+      font-weight: 700;
+    }
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: stretch; }
+      .search { max-width: none; }
+      .title { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><strong>Literature Mock Archive</strong> <span style="opacity:.9; margin-left:10px;">教育目的の架空サンプルページ</span></div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="name">PubMed風レイアウト</div>
+        <div class="sub">実在データベースではありません</div>
+      </div>
+      <div class="search" aria-label="検索バー（装飾用）">
+        <input type="text" value="薬学生における学習系SNS利用プラットフォームの違いと学業予後の関連" readonly />
+        <button type="button">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="card">
+        <div class="notice">
+          <span class="fictive">架空抄録サンプル</span>。このページは見た目を参考にしたデモです。実在のPubMed収載論文、NCBI記録、査読済み研究ではありません。
+        </div>
+
+        <h1 class="title">薬学生における学習系SNS利用プラットフォームの違いと学業予後の関連</h1>
+
+        <div class="authors">T. Ichikawa, A. Researcher, M. Example, K. Mock</div>
+
+        <div class="meta">
+          <div><span class="label">Journal:</span> Journal of Fictional Pharmacy Education</div>
+          <div><span class="label">Year:</span> 2026</div>
+          <div><span class="label">Article type:</span> Observational Study</div>
+          <div><span class="label">Status:</span> Mock record</div>
+          <div><span class="label">PMID:</span> Not assigned</div>
+        </div>
+
+        <h2 class="section-title">Abstract</h2>
+        <div class="abstract">
+          <p><span class="label">背景：</span>薬学生や薬剤師国家試験受験者のあいだでは、学習内容や受験生活をSNS上で発信する、いわゆる「勉強垢」が広くみられる。なかでも、画像中心で自己演出性の高いInstagramと、文字中心で進捗共有や情報交換に適したXでは、学習発信の性質が異なると考えられる。しかし、利用プラットフォームの違いが学業予後に与える影響については、これまで十分に検討されていない。</p>
+
+          <p><span class="label">目的：</span>薬学生および薬剤師国家試験受験者において、学習系SNSの主たる利用プラットフォームの違いが、不良な学業転帰と関連するかを検討すること。</p>
+
+          <p><span class="label">方法：</span>2019年4月から2025年3月までに公開されていた薬学関連の学習系SNSアカウントを対象とした後ろ向き観察研究を行った。対象アカウントを、主たる発信基盤がInstagramであるInstagram中心群と、XであるX中心群に分類した。主要評価項目は複合不良予後とし、留年、休学、卒業遅延、国家試験複数回受験、学習完了の明示なく12か月以上投稿が途絶えた状態、または進路不安定化の自己申告を含めた。副次評価項目は、5年学業継続率、国家試験初回合格シグナル、および学習発信からライフスタイル発信への移行率とした。さらに、iPadを用いた見栄え重視の学習投稿、Vlog形式の日常発信、学業中断歴の有無を共変量として多変量解析を行った。</p>
+
+          <p><span class="label">結果：</span>解析対象は512アカウントであり、Instagram中心群214件、X中心群298件であった。追跡期間中央値30か月において、複合不良予後はInstagram中心群で48.6%、X中心群で23.8%に認められた。Instagram中心群はX中心群と比較して、複合不良予後の危険が有意に高かった（調整ハザード比 2.31、95%信頼区間 1.68–3.17、p &lt; 0.001）。推定5年学業継続率はInstagram中心群で34.1%、X中心群で67.9%であった。Instagram中心群では、iPadを用いた装飾的学習投稿およびVlog的日常発信の割合が高く、学習記録アカウントからライフスタイル中心アカウントへの移行も多く認められた。一方、X中心群では、勉強時間、進捗、模試結果、国家試験対策に関する文字ベースの投稿が多く、同じ勉強垢であっても運用様式に明確な差がみられた。投稿頻度そのものは調整後には独立した関連を示さず、視覚的演出性の高さと学習外コンテンツ比率の上昇が、不良予後との関連をより強く規定していた。</p>
+
+          <p><span class="label">結論：</span>薬学系勉強垢において、学習系SNS利用プラットフォームの違いは学業予後と関連しており、とくにInstagram中心の運用はX中心の運用と比較して不良な学業転帰と有意に関連していた。これらの結果は、同じ「勉強垢」であっても、媒体の構造が学習行動の実態や持続性に影響しうる可能性を示唆する。学習の記録よりも学習の演出が前景化しやすい利用様式は、予後不良群の集積と関係する可能性がある。</p>
+        </div>
+
+        <div class="keywords"><span class="label">Keywords:</span> 薬学教育, 勉強垢, Instagram, X, 学業予後, 国家試験, SNS行動</div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card sidebar">
+        <h3>Record details</h3>
+        <div class="side-item"><span class="label">Publication status</span><br>Fictional mock abstract</div>
+        <div class="side-item"><span class="label">Language</span><br>Japanese</div>
+        <div class="side-item"><span class="label">Indexing</span><br>Not indexed in PubMed/MEDLINE</div>
+        <div class="side-item"><span class="label">DOI</span><br>Not assigned</div>
+        <div class="side-item"><span class="label">Ethics</span><br>Educational parody / sample only</div>
+      </div>
+
+      <div class="card sidebar" style="margin-top: 16px;">
+        <h3>Publication types</h3>
+        <span class="pill">Mock Abstract</span>
+        <span class="pill">Observational Study</span>
+        <span class="pill">Education</span>
+        <span class="pill">Social Media</span>
+      </div>
+
+      <div class="card sidebar" style="margin-top: 16px;">
+        <h3>Related information</h3>
+        <div class="side-item">このページは本物らしく見せるための用途ではなく、デザイン確認用の見本です。</div>
+        <div class="side-item">実在サイトのロゴ、識別子、リンク構造は再現していません。</div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="footer">
+    このHTMLはローカルで開ける単一ファイルです。<span class="fictive">実在論文と誤認されないよう、架空である旨を明示しています。</span>
+  </div>
+</body>
+</html>
